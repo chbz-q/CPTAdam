@@ -78,6 +78,61 @@ public class cptmathmain{
             return strQuestions;
             
         }
+        
+        
+        
+    //____________________________________________________________
+    // Bubble Sorting Method
+    
+    public static void sorting(String strQuestions[][], int intLength){
+        
+        int intRow;
+        int intRow2;
+        int intTop;
+        int intBottom;
+        
+        String strQuestionSwap;
+        String strAnswer1Swap;
+        String strAnswer2Swap;
+        String strAnswer3Swap;
+        String strRandomizerSwap;
+        
+        for(intRow2 = 0; intRow2<intLength-1; intRow2++){
+            
+            for(intRow = 0; intRow<intLength-1; intRow++){
+                intTop = Integer.parseInt(strQuestions[intRow][4]);
+                intBottom = Integer.parseInt(strQuestions[intRow+1][4]);
+                
+                if(intTop > intBottom){
+                    strQuestionSwap = strQuestions[intRow][0];
+                    strQuestions[intRow][0] = strQuestions[intRow+1][0];
+                    strQuestions[intRow+1][0] = strQuestionSwap;
+                    
+                    strAnswer1Swap = strQuestions[intRow][1];
+                    strQuestions[intRow][1] = strQuestions[intRow+1][1];
+                    strQuestions[intRow+1][1] = strAnswer1Swap;
+                    
+                    strAnswer2Swap = strQuestions[intRow][2];
+                    strQuestions[intRow][2] = strQuestions[intRow+1][2];
+                    strQuestions[intRow+1][2] = strAnswer2Swap;
+                    
+                    strAnswer3Swap = strQuestions[intRow][3];
+                    strQuestions[intRow][3] = strQuestions[intRow+1][3];
+                    strQuestions[intRow+1][3] = strAnswer3Swap;
+                    
+                    strRandomizerSwap = strQuestions[intRow][4];
+                    strQuestions[intRow][4] = strQuestions[intRow+1][4];
+                    strQuestions[intRow+1][4] = strRandomizerSwap;
+                }
+            }
+            
+        }
+    }
+    
+    
+    
+    
+    
     
     
     //____________________________________________________________
@@ -96,6 +151,8 @@ public class cptmathmain{
         
         con.println(strQuestions[0][0]);
         
+        // Catches Bubble Sorting Updates Questions List from Method
+        cptmathmain.sorting(strQuestions, strQuestions.length);
         
         
         
