@@ -1,0 +1,3 @@
+linear.txt
+quad.txt
+trig.txt
