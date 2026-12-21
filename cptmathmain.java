@@ -131,6 +131,19 @@ public class cptmathmain{
     
     
     
+    //____________________________________________________________
+    // Drawing the top bar Method:
+    
+    public static void drawTopBar(Console con, String strUsername, String strQuizName, int intScore, int intTotal){
+        con.clear();
+        
+        con.println(strUsername+"\t\t"+strQuizName+"\t\t"+intScore+"/"+intTotal);
+        con.println("----------------------------------------------------------");
+        
+    }
+    
+    
+    
     
     
     
@@ -142,6 +155,58 @@ public class cptmathmain{
         Console con = new Console();
         
         
+        int intMenuChoice = 0;
+        
+        con.println("Welcome! What should we call you?");
+            String strUsername = con.readLine();
+        
+        while(intMenuChoice != 3){
+            con.println("Main Menu:");
+            con.println("[1] Play");
+            con.println("[2] Previous Scores");
+            con.println("[3] Quit");
+            intMenuChoice = con.readInt();
+            con.clear();
+            
+            if(intMenuChoice == 2){
+                //previous scores
+            }else if(intMenuChoice == 1){
+                
+                con.println("------------------------------------------------------------------------");
+                
+                //Load Quiz Names Method Calling
+                con.println("Available Quizzes:");
+                String[] strQuizzes = cptmathmain.loadQuizNames();
+                for(int intQuizNumber = 0; intQuizNumber < strQuizzes.length; intQuizNumber++){
+                    con.println(strQuizzes[intQuizNumber]);
+                }
+                
+                con.println("Which quiz would you like to try?");
+                
+                //Get the Users Selection
+                String strQuizSelection = con.readLine();
+               
+                
+                // Catches Quiz Questions Method
+                String[][] strQuestions = cptmathmain.loadQuiz(strQuizSelection);
+                
+                // Catches Bubble Sorting Updates Questions List from Method
+                cptmathmain.sorting(strQuestions, strQuestions.length);
+                
+
+                
+                
+            }
+            
+
+            
+        }
+        
+        
+        
+        
+        
+        /*
         // Catches Quiz Name Defining Method
         String[] strQuizzes = cptmathmain.loadQuizNames();
         
@@ -154,7 +219,11 @@ public class cptmathmain{
         // Catches Bubble Sorting Updates Questions List from Method
         cptmathmain.sorting(strQuestions, strQuestions.length);
         
+        // Catches Drawing Top Bar:
+        cptmathmain.drawTopBar(con, strUsername, strQuizSelection, intScore, intTotal);
+        */
         
+
         
         
         
