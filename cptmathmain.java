@@ -134,16 +134,91 @@ public class cptmathmain{
     //____________________________________________________________
     // Drawing the top bar Method:
     
-    public static void drawTopBar(Console con, String strUsername, String strQuizName, int intScore, int intTotal){
+    public static void drawTopBar(Console con, String strUsername, String strQuizSelection, int intScore, int intTotal){
         con.clear();
         
-        con.println(strUsername+"\t\t"+strQuizName+"\t\t"+intScore+"/"+intTotal);
+        con.println(strUsername+"\t\t"+strQuizSelection+"\t\t"+intScore+"/"+intTotal);
         con.println("----------------------------------------------------------");
         
     }
     
+    //____________________________________________________________
+    //Playing the quiz Method:
+    
+    public static int playQuiz(Console con, String strUsername, String strQuizSelection, String [][] strQuestions){
+        int intScore = 0;
+        int intTotal = strQuestions.length;
+        String strAnswer = "";
+        
+        for(int intCount = 1; intCount<=intTotal; intCount ++){
+            con.clear();
+            cptmathmain.drawTopBar(con, strUsername, strQuizSelection, intScore, intTotal);
+            con.println("----------------------------------------------------------");
+            con.println("Question # "+intCount);
+            con.println(strQuestions[intCount-1][0]);
+            strAnswer = con.readLine();
+            if(strAnswer.equalsIgnoreCase(strQuestions[intCount-1][1]) || strAnswer.equalsIgnoreCase(strQuestions[intCount-1][2]) || strAnswer.equalsIgnoreCase(strQuestions[intCount-1][3])){
+                con.println("Correct!");
+                con.sleep(1500);
+                intScore = intScore + 1;
+            }else{
+                con.println("Incorrect.");
+                con.sleep(1500);
+
+            }
+        }
+        
+        return intScore;
+        
+    }
     
     
+    //____________________________________________________________
+    //Writing the score to a the console method:
+    
+    public static void writeResults(Console con, String strUsername, String strQuizSelection, double dblPercent){
+        con.clear();
+        con.println("\t\t\t"+"Math Quiz Game");
+        con.println("----------------------------------------------------------");
+        con.println("\t\t\t"+"Quiz Completed!");
+        String strWord = "";
+        
+        if(dblPercent>=75){
+            strWord = "Incredible job";
+        }else if(dblPercent>=50){
+            strWord = "Decent job";
+        }else{
+            strWord = "Better luck next time";
+        }
+        
+        con.println("\t\t"+strWord+", "+strUsername+"!");
+        con.println("----------------------------------------------------------");
+        con.println("Username: "+strUsername);
+        con.println("Quiz Name: "+strQuizSelection);
+        con.println("Percent Score: "+dblPercent+"%");
+                
+        int intSkip = 0;
+        while(intSkip != 1){
+            con.println("Press 1 to continue");
+            intSkip = con.readInt();
+        }
+        
+
+    }
+    
+    //____________________________________________________________
+    //Writing the score to an external, new file method:
+    
+    public static void writeResultsFile(String strUsername, String strQuizSelection, double dblPercent){
+        TextOutputFile Results = new TextOutputFile("results.txt", true);
+        
+        Results.println("Username: "+strUsername);
+        Results.println("Quiz Name: "+strQuizSelection);
+        Results.println("Percent Score: "+dblPercent+"%");
+        Results.println("----------------------------------------------------------");
+        Results.close();
+        
+    }
     
     
     
@@ -152,7 +227,7 @@ public class cptmathmain{
     // Main
     
     public static void main(String[] args){
-        Console con = new Console();
+        Console con = new Console("Math Quiz Game", 700, 500);
         
         
         int intMenuChoice = 0;
@@ -161,6 +236,7 @@ public class cptmathmain{
             String strUsername = con.readLine();
         
         while(intMenuChoice != 3){
+            con.clear();
             con.println("Main Menu:");
             con.println("[1] Play");
             con.println("[2] Previous Scores");
@@ -172,7 +248,7 @@ public class cptmathmain{
                 //previous scores
             }else if(intMenuChoice == 1){
                 
-                con.println("------------------------------------------------------------------------");
+                con.println("----------------------------------------------------------");
                 
                 //Load Quiz Names Method Calling
                 con.println("Available Quizzes:");
@@ -185,7 +261,8 @@ public class cptmathmain{
                 
                 //Get the Users Selection
                 String strQuizSelection = con.readLine();
-               
+                
+                //MAKE A CHECKER SO THAT IT DOES NOT CRASH WHEN AN INVALID NAME IS PUT INTO THE FILE               
                 
                 // Catches Quiz Questions Method
                 String[][] strQuestions = cptmathmain.loadQuiz(strQuizSelection);
@@ -193,9 +270,27 @@ public class cptmathmain{
                 // Catches Bubble Sorting Updates Questions List from Method
                 cptmathmain.sorting(strQuestions, strQuestions.length);
                 
+                
+                //Using play game method to call the game, and return scores
+                int intScore = cptmathmain.playQuiz(con, strUsername, strQuizSelection, strQuestions);
+                
+                //Calculate percent, show results, and save results to a file for later viewing.
+                
+                double dblPercent = Math.round((double)(intScore*100)/strQuestions.length);
+                
+                cptmathmain.writeResults(con, strUsername, strQuizSelection, dblPercent);
+                cptmathmain.writeResultsFile(strUsername, strQuizSelection, dblPercent);
+                
 
                 
                 
+            }else if(intMenuChoice == 3){
+                con.println("Thank you for playing! See you next time..");
+                con.sleep(1000);
+                System.exit(0);
+            }else{
+                con.println("That is an invalid value, please try again");
+                con.sleep(1500);
             }
             
 

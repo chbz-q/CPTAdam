@@ -1,0 +1,12 @@
+Username: adam
+Quiz Name: linear.txt
+Percent Score: 100.0%
+----------------------------------------------------------
+Username: ad
+Quiz Name: linear.txt
+Percent Score: 50.0%
+----------------------------------------------------------
+Username: adam
+Quiz Name: linear.txt
+Percent Score: 50.0%
+----------------------------------------------------------
