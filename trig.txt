@@ -1,0 +1,56 @@
+What is sin(30 degrees)?
+0.5
+1/2
+.5
+What is cos(60 degrees)?
+0.5
+1/2
+.5
+What is tan(45 degrees)?
+1
+one
+1.0
+What is sin(90 degrees)?
+1
+one
+1.0
+What is cos(0 degrees)?
+1
+one
+1.0
+What is sin(0 degrees)?
+0
+zero
+0.0
+What is cos(90 degrees)?
+0
+zero
+0.0
+What is tan(0 degrees)?
+0
+zero
+0.0
+In a right triangle, sin equals opposite over what side?
+hypotenuse
+the hypotenuse
+hyp
+In a right triangle, tan equals opposite over what side?
+adjacent
+the adjacent
+adj
+A right triangle has a 30 degree angle. What is the other acute angle?
+60
+sixty
+60.0
+If the opposite side is 3 and the hypotenuse is 5, what is sin of the angle?
+3/5
+0.6
+.6
+What is the hypotenuse of a right triangle with legs 3 and 4?
+5
+five
+5.0
+What is cos(180 degrees)?
+-1
+negative 1
+neg 1

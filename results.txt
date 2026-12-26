@@ -10,3 +10,11 @@ Username: adam
 Quiz Name: linear.txt
 Percent Score: 50.0%
 ----------------------------------------------------------
+Username: Adam
+Quiz Name: linear.txt
+Percent Score: 0.0%
+----------------------------------------------------------
+Username: pool
+Quiz Name: quad.txt
+Percent Score: 79.0%
+----------------------------------------------------------

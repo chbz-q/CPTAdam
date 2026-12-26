@@ -6,3 +6,43 @@ What is the y-intercept of y=x-3?
 -3
 minus 3
 negative three
+What is the slope of y=2x+19?
+2
+two
+Two
+What is y when x=2 in y=3x?
+6
+six
+6.0
+What is y when x=1 in y=2x+5?
+7
+seven
+7.0
+What is the slope of a horizontal line?
+0
+zero
+x=0
+What is the slope of y=10x-2?
+10
+ten
+10.0
+What is the slope of the line through (1,2) and (3,8)?
+3
+three
+3.0
+What is the slope of 2y=4x+10?
+2
+two
+2.0
+What is the y-intercept of 3y=6x+9?
+3
+three
+3.0
+What is the slope of a line perpendicular to y=2x+1?
+-1/2
+-0.5
+negative 1/2
+What is the slope of the line through (0,5) and (4,1)?
+-1
+negative 1
+-1.0

@@ -159,11 +159,11 @@ public class cptmathmain{
             strAnswer = con.readLine();
             if(strAnswer.equalsIgnoreCase(strQuestions[intCount-1][1]) || strAnswer.equalsIgnoreCase(strQuestions[intCount-1][2]) || strAnswer.equalsIgnoreCase(strQuestions[intCount-1][3])){
                 con.println("Correct!");
-                con.sleep(1500);
+                con.sleep(1000);
                 intScore = intScore + 1;
             }else{
                 con.println("Incorrect.");
-                con.sleep(1500);
+                con.sleep(1000);
 
             }
         }
@@ -197,11 +197,8 @@ public class cptmathmain{
         con.println("Quiz Name: "+strQuizSelection);
         con.println("Percent Score: "+dblPercent+"%");
                 
-        int intSkip = 0;
-        while(intSkip != 1){
-            con.println("Press 1 to continue");
-            intSkip = con.readInt();
-        }
+        con.println("Press enter to continue");
+        con.readLine();
         
 
     }
@@ -227,7 +224,7 @@ public class cptmathmain{
     // Main
     
     public static void main(String[] args){
-        Console con = new Console("Math Quiz Game", 700, 500);
+        Console con = new Console("Math Quiz Game", 1000, 500);
         
         
         int intMenuChoice = 0;
@@ -246,6 +243,48 @@ public class cptmathmain{
             
             if(intMenuChoice == 2){
                 //previous scores
+                
+                TextInputFile Results = new TextInputFile("results.txt");
+                
+                int intLines = 0;
+                
+                while(Results.eof() == false){
+                    intLines = intLines+1;
+                    Results.readLine();   //To make it go through the line
+                }
+        
+                Results.close();
+                
+                Results = new TextInputFile("results.txt");
+
+                String strLine[];
+                strLine = new String[3];
+                
+                int intLineCounter = 0;
+                int intCount;
+                
+                while(intLineCounter<intLines-4){
+                    Results.readLine();
+                    intLineCounter++;
+                }
+                
+                strLine[0] = Results.readLine();
+                strLine[1] = Results.readLine();
+                strLine[2] = Results.readLine();
+                
+                for(intCount = 0; intCount < 3; intCount++){
+                    con.println(strLine[intCount]);
+                    con.sleep(300);
+                }
+                
+                con.println("----------------------------------------------------------");
+                con.println("----------------------------------------------------------");
+
+                con.println("Press enter to continue");
+                con.readLine();
+            
+
+
             }else if(intMenuChoice == 1){
                 
                 con.println("----------------------------------------------------------");
@@ -262,7 +301,8 @@ public class cptmathmain{
                 //Get the Users Selection
                 String strQuizSelection = con.readLine();
                 
-                //MAKE A CHECKER SO THAT IT DOES NOT CRASH WHEN AN INVALID NAME IS PUT INTO THE FILE               
+                //Confirm that the selection is valid:
+                // *************************************************************
                 
                 // Catches Quiz Questions Method
                 String[][] strQuestions = cptmathmain.loadQuiz(strQuizSelection);

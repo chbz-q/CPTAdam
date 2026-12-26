@@ -1,0 +1,56 @@
+What is the AOS of y=x^2?
+x=0
+0
+zero
+What is the vertex of y=x^2+3?
+(0,3)
+0,3
+(0,  3)
+What is the y-intercept of y=x^2+5x+6?
+6
+six
+6.0
+What is the AOS of y=(x-2)^2+1?
+x=2
+2
+two
+What is the vertex of y=(x-4)^2+7?
+(4,7)
+4,7
+(4,  7)
+Does y=-2x^2+3 open up or down?
+down
+downward
+downwards
+What is the positive x-intercept of y=(x-2)(x+5)?
+2
+two
+2.0
+What is the discriminant of y=x^2+2x+1?
+0
+zero
+0.0
+What is y when x=3 in y=x^2-2?
+7
+seven
+7.0
+What is the maximum value of y=-x^2+4?
+4
+four
+4.0
+What is the AOS of y=x^2+6x?
+x=-3
+-3
+negative 3
+What is the vertex of y=-2(x+1)^2-5?
+(-1,-5)
+(-1, -5)
+-1,-5
+How many x-intercepts does y=x^2+1 have?
+0
+zero
+none
+What is the y-intercept of y=3x^2-4x+9?
+9
+nine
+9.0
