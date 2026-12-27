@@ -18,3 +18,7 @@ Username: pool
 Quiz Name: quad.txt
 Percent Score: 79.0%
 ----------------------------------------------------------
+Username: statitan
+Quiz Name: linear.txt
+Percent Score: 8.0%
+----------------------------------------------------------

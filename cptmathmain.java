@@ -137,6 +137,10 @@ public class cptmathmain{
     public static void drawTopBar(Console con, String strUsername, String strQuizSelection, int intScore, int intTotal){
         con.clear();
         
+        int intBonus = 0;
+        
+        
+        
         con.println(strUsername+"\t\t"+strQuizSelection+"\t\t"+intScore+"/"+intTotal);
         con.println("----------------------------------------------------------");
         
@@ -145,13 +149,17 @@ public class cptmathmain{
     //____________________________________________________________
     //Playing the quiz Method:
     
-    public static int playQuiz(Console con, String strUsername, String strQuizSelection, String [][] strQuestions){
+    public static int playQuiz(Console con, String strUsername, String strQuizSelection, String [][] strQuestions, boolean boolEgg){
         int intScore = 0;
+        if(boolEgg == true){
+            intScore = 1;
+        }
+        
+        
         int intTotal = strQuestions.length;
         String strAnswer = "";
         
         for(int intCount = 1; intCount<=intTotal; intCount ++){
-            con.clear();
             cptmathmain.drawTopBar(con, strUsername, strQuizSelection, intScore, intTotal);
             con.println("----------------------------------------------------------");
             con.println("Question # "+intCount);
@@ -217,6 +225,41 @@ public class cptmathmain{
         
     }
     
+    //____________________________________________________________
+    //Loading animation method:
+    public static void loadinganimation(Console con){
+        int intCount;
+        int intBlank;
+        
+        con.clear();
+        for(intCount = 1; intCount<2; intCount++){
+            
+            for(intBlank = 1; intBlank <=12; intBlank++){
+                con.println("");
+            }
+            
+            con.println("\t\t\t\t\t\t"+"Loading"+".");
+            con.sleep(400);
+            con.clear();
+            
+            
+            for(intBlank = 1; intBlank <=12; intBlank++){
+                con.println("");
+            }
+            con.println("\t\t\t\t\t\t"+"Loading"+"..");
+            con.sleep(400);
+            con.clear();
+            
+            for(intBlank = 1; intBlank <=12; intBlank++){
+                con.println("");
+            }
+            con.println("\t\t\t\t\t\t"+"Loading"+"..."); 
+            con.sleep(400);
+            con.clear();
+            
+        }
+    }
+    
     
     
     
@@ -224,13 +267,26 @@ public class cptmathmain{
     // Main
     
     public static void main(String[] args){
-        Console con = new Console("Math Quiz Game", 1000, 500);
+        Console con = new Console("Math Quiz Game", 1280, 720);
         
         
         int intMenuChoice = 0;
         
         con.println("Welcome! What should we call you?");
-            String strUsername = con.readLine();
+        String strUsername = con.readLine();
+        
+        boolean boolEgg = false;
+        
+        if(strUsername.equalsIgnoreCase("statitan")){
+            con.println("Easter egg:  You get an extra point on your next test!!");
+            con.sleep(1000);
+            boolEgg = true;
+            System.out.println("DEBUG: Easter egg activated");
+        }
+        
+        cptmathmain.loadinganimation(con);
+        System.out.println("DEBUG: Loading Animation success");
+
         
         while(intMenuChoice != 3){
             con.clear();
@@ -238,6 +294,8 @@ public class cptmathmain{
             con.println("[1] Play");
             con.println("[2] Previous Scores");
             con.println("[3] Quit");
+            con.println("[4] Help");
+            con.println("[?]");
             intMenuChoice = con.readInt();
             con.clear();
             
@@ -277,6 +335,9 @@ public class cptmathmain{
                     con.sleep(300);
                 }
                 
+                System.out.println("DEBUG: Previous Scored Loaded in File");
+
+                
                 con.println("----------------------------------------------------------");
                 con.println("----------------------------------------------------------");
 
@@ -300,40 +361,87 @@ public class cptmathmain{
                 
                 //Get the Users Selection
                 String strQuizSelection = con.readLine();
+                System.out.println("DEBUG: Quiz Selected");
+
+                
                 
                 //Confirm that the selection is valid:
                 // *************************************************************
+                ///
+                
+                
                 
                 // Catches Quiz Questions Method
                 String[][] strQuestions = cptmathmain.loadQuiz(strQuizSelection);
+                System.out.println("DEBUG: Questions Loaded");
+
                 
                 // Catches Bubble Sorting Updates Questions List from Method
                 cptmathmain.sorting(strQuestions, strQuestions.length);
+                System.out.println("DEBUG: Questions Randomized");
+
                 
                 
                 //Using play game method to call the game, and return scores
-                int intScore = cptmathmain.playQuiz(con, strUsername, strQuizSelection, strQuestions);
+                int intScore = cptmathmain.playQuiz(con, strUsername, strQuizSelection, strQuestions, boolEgg);
                 
                 //Calculate percent, show results, and save results to a file for later viewing.
                 
                 double dblPercent = Math.round((double)(intScore*100)/strQuestions.length);
                 
                 cptmathmain.writeResults(con, strUsername, strQuizSelection, dblPercent);
+                System.out.println("DEBUG: Results Printed to Console");
+
                 cptmathmain.writeResultsFile(strUsername, strQuizSelection, dblPercent);
-                
+                System.out.println("DEBUG: Results Saved in File");
 
                 
                 
             }else if(intMenuChoice == 3){
+                cptmathmain.loadinganimation(con);
                 con.println("Thank you for playing! See you next time..");
                 con.sleep(1000);
                 System.exit(0);
+            }else if(intMenuChoice == 4){
+                cptmathmain.loadinganimation(con);
+                con.println("This is a math quiz game! To play, return to the main menu and");
+                con.sleep(800);
+                con.println("press [1] to play. Answer each question to the best of your");
+                con.sleep(800);
+                con.println("ability. If your answer is one of the acceptable responses, ");
+                con.sleep(800);
+                con.println("you will gain a point. To view your scores, return to the main");
+                con.sleep(800);
+                con.println("menu, and press [2]. Good luck!");
+                con.sleep(800);
+                con.println("----------------------------------------------------------");
+                con.println("");
+                con.println("Press enter to continue");
+                con.readLine();
+                System.out.println("DEBUG: (How to Play) Loaded");
+
+
+                
+            }else if(intMenuChoice == 9){
+                con.println("Why did the obtuse angle go to the beach?");
+                con.println("----------------------------------------------------------");
+                con.println("");
+                con.readLine();
+                con.clear();
+                con.println("Because it was over 90 degrees.");
+                con.println("");
+                con.println("is that funny?");
+                con.readLine();
+
+                
             }else{
+                cptmathmain.loadinganimation(con);
                 con.println("That is an invalid value, please try again");
                 con.sleep(1500);
+                System.out.println("Error: Invalid Menu Selection");
+
             }
             
-
             
         }
         
