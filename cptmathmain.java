@@ -186,9 +186,9 @@ public class cptmathmain{
     
     public static void writeResults(Console con, String strUsername, String strQuizSelection, double dblPercent){
         con.clear();
-        con.println("\t\t\t"+"Math Quiz Game");
+        con.println("\t\t\t\t\t\t"+"Math Quiz Game");
         cptmathmain.linedraw(con);
-        con.println("\t\t\t"+"Quiz Completed!");
+        con.println("\t\t\t\t\t\t"+"Quiz Completed!");
         String strWord = "";
         
         if(dblPercent>=75){
@@ -199,7 +199,7 @@ public class cptmathmain{
             strWord = "Better luck next time";
         }
         
-        con.println("\t\t"+strWord+", "+strUsername+"!");
+        con.println("\t\t\t\t\t"+"    "+strWord+", "+strUsername+"!");
         cptmathmain.linedraw(con);
         con.println("Username: "+strUsername);
         con.println("Quiz Name: "+strQuizSelection);
@@ -268,6 +268,60 @@ public class cptmathmain{
     }
     
     
+    //____________________________________________________________
+    //Indentation Method for Welcome Screen
+    
+    public static String spaces(int intSpaces){
+        String strOut = "";
+        
+        for(int intCount = 0; intCount < intSpaces; intCount++){
+            strOut = strOut + " ";
+        }
+        
+        return strOut;
+    }
+    
+    
+    //____________________________________________________________
+    //Welcome Screen Method
+    public static void welcomedraw(Console con){
+        String strIndent = cptmathmain.spaces(3);
+        
+        con.clear();
+     
+     
+        for(int intBlank = 1; intBlank <= 8; intBlank++){
+            con.println("");
+        }
+        
+        con.sleep(50);
+        con.println(strIndent+"██      ██    ██████    ██████████  ██      ██        ██████    ██      ██  ██████████  ██████████");
+        con.sleep(50);
+        con.println(strIndent+"████  ████  ██      ██      ██      ██      ██      ██      ██  ██      ██      ██              ██");
+        con.sleep(50);
+        con.println(strIndent+"██  ██  ██  ██████████      ██      ██████████      ██      ██  ██      ██      ██            ██");
+        con.sleep(50);
+        con.println(strIndent+"██      ██  ██      ██      ██      ██      ██      ██    ███   ██      ██      ██          ██");
+        con.sleep(50);
+        con.println(strIndent+"██      ██  ██      ██      ██      ██      ██      ██████████    ██████    ██████████  ██████████");
+
+        
+       con.println("");
+        con.println("\t\t\t\t" + "    E D U C A T I O N A L   G A M E");
+        con.println("");
+        con.println("\t\t\t\t\t" + "Press enter to start");
+        con.println("");
+        con.println("");
+        con.println("");
+        con.println("");
+        con.println("");
+        con.println("");
+
+        con.println("\t\t\t\t" + "    (C) 1974 CHBZ JAVA DEVELOPMENT");
+        con.println("\t\t\t\t\t" + "SOME RIGHTS RESERVED");
+        con.readLine();
+    }
+    
     
     
     //____________________________________________________________
@@ -278,6 +332,10 @@ public class cptmathmain{
                 
         int intMenuChoice = 0;
         
+        //Draw Welcome Screen
+        cptmathmain.welcomedraw(con);
+        
+        con.clear();
         con.println("Welcome! What should we call you?");
         String strUsername = con.readLine();
         
