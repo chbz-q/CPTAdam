@@ -22,3 +22,7 @@ Username: statitan
 Quiz Name: linear.txt
 Percent Score: 8.0%
 ----------------------------------------------------------
+Username: Adam
+Quiz Name: linear.txt
+Percent Score: 8.0%
+----------------------------------------------------------

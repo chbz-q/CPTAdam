@@ -141,8 +141,8 @@ public class cptmathmain{
         
         
         
-        con.println(strUsername+"\t\t"+strQuizSelection+"\t\t"+intScore+"/"+intTotal);
-        con.println("----------------------------------------------------------");
+        con.println("\t"+strUsername+"\t\t\t\t\t"+strQuizSelection+"\t\t\t\t\t"+intScore+"/"+intTotal);
+        cptmathmain.linedraw(con);
         
     }
     
@@ -161,7 +161,7 @@ public class cptmathmain{
         
         for(int intCount = 1; intCount<=intTotal; intCount ++){
             cptmathmain.drawTopBar(con, strUsername, strQuizSelection, intScore, intTotal);
-            con.println("----------------------------------------------------------");
+            cptmathmain.linedraw(con);
             con.println("Question # "+intCount);
             con.println(strQuestions[intCount-1][0]);
             strAnswer = con.readLine();
@@ -187,7 +187,7 @@ public class cptmathmain{
     public static void writeResults(Console con, String strUsername, String strQuizSelection, double dblPercent){
         con.clear();
         con.println("\t\t\t"+"Math Quiz Game");
-        con.println("----------------------------------------------------------");
+        cptmathmain.linedraw(con);
         con.println("\t\t\t"+"Quiz Completed!");
         String strWord = "";
         
@@ -200,7 +200,7 @@ public class cptmathmain{
         }
         
         con.println("\t\t"+strWord+", "+strUsername+"!");
-        con.println("----------------------------------------------------------");
+        cptmathmain.linedraw(con);
         con.println("Username: "+strUsername);
         con.println("Quiz Name: "+strQuizSelection);
         con.println("Percent Score: "+dblPercent+"%");
@@ -260,6 +260,13 @@ public class cptmathmain{
         }
     }
     
+    //____________________________________________________________
+    //Draw line  method:
+    public static void linedraw(Console con){
+        con.println("-----------------------------------------------------------------------------------------------------------------------");
+
+    }
+    
     
     
     
@@ -268,8 +275,7 @@ public class cptmathmain{
     
     public static void main(String[] args){
         Console con = new Console("Math Quiz Game", 1280, 720);
-        
-        
+                
         int intMenuChoice = 0;
         
         con.println("Welcome! What should we call you?");
@@ -290,13 +296,23 @@ public class cptmathmain{
         
         while(intMenuChoice != 3){
             con.clear();
-            con.println("Main Menu:");
-            con.println("[1] Play");
-            con.println("[2] Previous Scores");
-            con.println("[3] Quit");
-            con.println("[4] Help");
-            con.println("[?]");
+                        
+            for(int intBlank = 1; intBlank <= 7; intBlank++){
+                con.println("");
+            }
+
+            con.println("\t\t\t\t\t"+"Math Quiz - Educational Game");
+            con.println("");
+            con.println("\t\t\t\t\t\t"+"Main Menu:");
+            con.println("\t\t\t\t\t\t"+"[1] Play");
+            con.println("\t\t\t\t\t\t"+"[2] Previous Scores");
+            con.println("\t\t\t\t\t\t"+"[3] Quit");
+            con.println("\t\t\t\t\t\t"+"[4] Help");
+            con.println("\t\t\t\t\t\t"+"[?]");
+            con.println("");
+            con.print("\t\t\t\t\t\t");
             intMenuChoice = con.readInt();
+                  
             con.clear();
             
             if(intMenuChoice == 2){
@@ -337,9 +353,8 @@ public class cptmathmain{
                 
                 System.out.println("DEBUG: Previous Scored Loaded in File");
 
-                
-                con.println("----------------------------------------------------------");
-                con.println("----------------------------------------------------------");
+                cptmathmain.linedraw(con);
+                cptmathmain.linedraw(con);
 
                 con.println("Press enter to continue");
                 con.readLine();
@@ -348,18 +363,22 @@ public class cptmathmain{
 
             }else if(intMenuChoice == 1){
                 
-                con.println("----------------------------------------------------------");
+                cptmathmain.linedraw(con);
                 
                 //Load Quiz Names Method Calling
-                con.println("Available Quizzes:");
+                con.println("\t\t\t\t\t"+"Available Quizzes:");
+                con.println("");
+                
                 String[] strQuizzes = cptmathmain.loadQuizNames();
                 for(int intQuizNumber = 0; intQuizNumber < strQuizzes.length; intQuizNumber++){
-                    con.println(strQuizzes[intQuizNumber]);
+                    con.println("\t\t\t\t\t"+strQuizzes[intQuizNumber]);
                 }
                 
-                con.println("Which quiz would you like to try?");
+                con.println("");
+                con.println("\t\t\t\t\t"+"Which quiz would you like to try?");
                 
                 //Get the Users Selection
+                con.print("\t\t\t\t\t");
                 String strQuizSelection = con.readLine();
                 System.out.println("DEBUG: Quiz Selected");
 
@@ -414,7 +433,7 @@ public class cptmathmain{
                 con.sleep(800);
                 con.println("menu, and press [2]. Good luck!");
                 con.sleep(800);
-                con.println("----------------------------------------------------------");
+                cptmathmain.linedraw(con);
                 con.println("");
                 con.println("Press enter to continue");
                 con.readLine();
@@ -424,7 +443,7 @@ public class cptmathmain{
                 
             }else if(intMenuChoice == 9){
                 con.println("Why did the obtuse angle go to the beach?");
-                con.println("----------------------------------------------------------");
+                cptmathmain.linedraw(con);
                 con.println("");
                 con.readLine();
                 con.clear();
