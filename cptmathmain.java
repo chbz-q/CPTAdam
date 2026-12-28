@@ -42,6 +42,32 @@ public class cptmathmain{
    
    
     //____________________________________________________________
+    // Check if Quiz Name is Valid Method:
+    public static boolean ValidQuiz(String strFileName){
+        TextInputFile QuizNames = new TextInputFile("quizzes.txt");
+        
+        int intLines = 0;
+        String strLineComp = "";
+        boolean boolQuizName = false;
+            
+        //Pass 1: Length of File
+        while(QuizNames.eof() == false){
+            
+            strLineComp = QuizNames.readLine();
+            
+            if(strLineComp.equalsIgnoreCase(strFileName)){
+                boolQuizName = true;
+            }
+        }
+        QuizNames.close();
+        
+        return boolQuizName;
+    }
+   
+   
+   
+   
+    //____________________________________________________________
     // Load Quizzes Method
     
         public static String[][] loadQuiz(String strFileName){
@@ -330,13 +356,15 @@ public class cptmathmain{
     public static void main(String[] args){
         Console con = new Console("Math Quiz Game", 1280, 720);
                 
-        int intMenuChoice = 0;
+        String strMenuChoice = "";
         
         //Draw Welcome Screen
         cptmathmain.welcomedraw(con);
         
         con.clear();
-        con.println("Welcome! What should we call you?");
+        con.println("");
+        con.println("\t\t\t\t"+"Welcome! What should we call you?");
+        con.print("\t\t\t\t");
         String strUsername = con.readLine();
         
         boolean boolEgg = false;
@@ -352,7 +380,7 @@ public class cptmathmain{
         System.out.println("DEBUG: Loading Animation success");
 
         
-        while(intMenuChoice != 3){
+        while(!strMenuChoice.equalsIgnoreCase("q")){
             con.clear();
                         
             for(int intBlank = 1; intBlank <= 7; intBlank++){
@@ -362,18 +390,18 @@ public class cptmathmain{
             con.println("\t\t\t\t\t"+"Math Quiz - Educational Game");
             con.println("");
             con.println("\t\t\t\t\t\t"+"Main Menu:");
-            con.println("\t\t\t\t\t\t"+"[1] Play");
-            con.println("\t\t\t\t\t\t"+"[2] Previous Scores");
-            con.println("\t\t\t\t\t\t"+"[3] Quit");
-            con.println("\t\t\t\t\t\t"+"[4] Help");
+            con.println("\t\t\t\t\t\t"+"[P]lay");
+            con.println("\t\t\t\t\t\t"+"[S]cores");
+            con.println("\t\t\t\t\t\t"+"[Q]uit");
+            con.println("\t\t\t\t\t\t"+"[H]elp");
             con.println("\t\t\t\t\t\t"+"[?]");
             con.println("");
             con.print("\t\t\t\t\t\t");
-            intMenuChoice = con.readInt();
+            strMenuChoice = con.readLine();
                   
             con.clear();
             
-            if(intMenuChoice == 2){
+            if(strMenuChoice.equalsIgnoreCase("s")){
                 //previous scores
                 
                 TextInputFile Results = new TextInputFile("results.txt");
@@ -419,7 +447,7 @@ public class cptmathmain{
             
 
 
-            }else if(intMenuChoice == 1){
+            }else if(strMenuChoice.equalsIgnoreCase("p")){
                 
                 cptmathmain.linedraw(con);
                 
@@ -443,8 +471,21 @@ public class cptmathmain{
                 
                 
                 //Confirm that the selection is valid:
-                // *************************************************************
-                ///
+                boolean boolQuizName = cptmathmain.ValidQuiz(strQuizSelection);
+                
+                while(boolQuizName == false){
+                    
+                    con.clear();
+                    cptmathmain.linedraw(con);
+                    con.println("\t\t\t\t\t"+"Invalid Selection");
+                    con.println("\t\t\t\t\t"+"Try Again!");
+                    con.println("");
+                    con.print("\t\t\t\t\t");
+                
+                    strQuizSelection = con.readLine();
+                    boolQuizName = cptmathmain.ValidQuiz(strQuizSelection);
+
+                }
                 
                 
                 
@@ -474,22 +515,22 @@ public class cptmathmain{
 
                 
                 
-            }else if(intMenuChoice == 3){
+            }else if(strMenuChoice.equalsIgnoreCase("q")){
                 cptmathmain.loadinganimation(con);
                 con.println("Thank you for playing! See you next time..");
                 con.sleep(1000);
                 System.exit(0);
-            }else if(intMenuChoice == 4){
+            }else if(strMenuChoice.equalsIgnoreCase("h")){
                 cptmathmain.loadinganimation(con);
                 con.println("This is a math quiz game! To play, return to the main menu and");
                 con.sleep(800);
-                con.println("press [1] to play. Answer each question to the best of your");
+                con.println("press [P] to play. Answer each question to the best of your");
                 con.sleep(800);
                 con.println("ability. If your answer is one of the acceptable responses, ");
                 con.sleep(800);
                 con.println("you will gain a point. To view your scores, return to the main");
                 con.sleep(800);
-                con.println("menu, and press [2]. Good luck!");
+                con.println("menu, and press [S]. Good luck!");
                 con.sleep(800);
                 cptmathmain.linedraw(con);
                 con.println("");
@@ -499,7 +540,7 @@ public class cptmathmain{
 
 
                 
-            }else if(intMenuChoice == 9){
+            }else if(strMenuChoice.equalsIgnoreCase("?")){
                 con.println("Why did the obtuse angle go to the beach?");
                 cptmathmain.linedraw(con);
                 con.println("");
@@ -542,25 +583,7 @@ public class cptmathmain{
         // Catches Drawing Top Bar:
         cptmathmain.drawTopBar(con, strUsername, strQuizSelection, intScore, intTotal);
         */
-        
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
+          
         
     }
 }

@@ -1,3 +1,11 @@
 linear.txt
 quad.txt
 trig.txt
+physics.txt
+python.txt
+food.txt
+trig.txt
+physics.txt
+python.txt
+food.txt
+
