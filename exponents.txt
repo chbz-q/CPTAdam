@@ -1,0 +1,68 @@
+What is 2^3?
+8
+eight
+8.0
+What is 5^2?
+25
+twenty five
+25.0
+What is 10^0?
+1
+one
+1.0
+What is 3^4?
+81
+eighty one
+81.0
+What is x^2 times x^3 as a single power of x?
+x^5
+x5
+x^(5)
+What is x^6 divided by x^2 as a single power of x?
+x^4
+x4
+x^(4)
+What is (x^3)^2 as a single power of x?
+x^6
+x6
+x^(6)
+What is 2^-1 as a decimal?
+0.5
+.5
+1/2
+What is the square root of 49?
+7
+seven
+7.0
+What is 4^3?
+64
+sixty four
+64.0
+What is 7^1?
+7
+seven
+7.0
+What is 2^10?
+1024
+1024.0
+one thousand twenty four
+What is the cube root of 27?
+3
+three
+3.0
+What is 9^(1/2)?
+3
+three
+3.0
+What is 6^2?
+36
+thirty six
+36.0
+What is x^0 if x is not 0?
+1
+one
+1.0
+What is the square root of 144?
+12
+twelve
+12.0

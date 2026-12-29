@@ -34,3 +34,7 @@ Username: 3
 Quiz Name: quad.txt
 Percent Score: 0.0%
 ----------------------------------------------------------
+Username: chbz-2
+Quiz Name: exponents.txt
+Percent Score: 82.0%
+----------------------------------------------------------

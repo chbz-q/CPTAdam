@@ -192,12 +192,27 @@ public class cptmathmain{
             con.println(strQuestions[intCount-1][0]);
             strAnswer = con.readLine();
             if(strAnswer.equalsIgnoreCase(strQuestions[intCount-1][1]) || strAnswer.equalsIgnoreCase(strQuestions[intCount-1][2]) || strAnswer.equalsIgnoreCase(strQuestions[intCount-1][3])){
+                con.println("");
                 con.println("Correct!");
                 con.sleep(1000);
                 intScore = intScore + 1;
             }else{
-                con.println("Incorrect.");
-                con.sleep(1000);
+                con.println("");
+                con.println("Incorrect. The Correct answer would have been "+(strQuestions[intCount-1][1]));
+                con.println("");
+                con.println("");
+                con.println("");
+                con.println("");
+                con.println("");
+                con.println("");
+                con.println("");
+                con.println("");
+                con.println("");
+                con.println("");
+
+
+                con.println("\t\t\t\t\t"+"Press enter to continue:");
+                con.readLine();
 
             }
         }
